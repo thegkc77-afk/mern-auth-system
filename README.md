@@ -28,14 +28,22 @@ mern-auth/
 │   ├── .env                    your settings (MongoDB URI, JWT secret)
 │   └── package.json
 └── client/                     React frontend (Vite)
-    ├── src/App.jsx             routes: /signup, /login, /dashboard
-    ├── src/api.js              helper that calls the backend and adds the token
-    ├── src/pages/Signup.jsx    signup form
-    ├── src/pages/Login.jsx     login form
-    ├── src/pages/Dashboard.jsx dashboard, fetches the user, logout button
-    ├── .env                    backend URL
+    ├── src/App.jsx             all four screens and the routes: /, /register, /login, /dashboard
+    ├── src/index.css           the styles for those screens
+    ├── src/main.jsx            mounts React
+    ├── index.html              page shell
+    ├── .env                    backend URL (server_api for the dev proxy, VITE_API_URL for a build)
     └── package.json
 ```
+
+The frontend is one file of screens, `client/src/App.jsx`:
+
+| Screen | Route | What it does |
+|---|---|---|
+| Home | `/` | hero, a sample workspace preview, and links to sign in or create an account |
+| Create account | `/register` | name, email, password, confirm password -> `POST /api/auth/register` |
+| Sign in | `/login` | email and password -> `POST /api/auth/login`, stores the JWT in localStorage |
+| Dashboard | `/dashboard` | protected; sends the token to `GET /api/auth/me` and shows email, account ID, member since |
 
 ## What each requirement does
 
@@ -45,9 +53,9 @@ mern-auth/
 | Hash passwords with bcrypt | `bcrypt.hash(password, 10)` before `User.create` |
 | Login with email and password | `POST /api/auth/login`, compares with `bcrypt.compare` |
 | Generate JWT after login | `jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn })` |
-| Protect dashboard routes | `middleware/authMiddleware.js` runs before `GET /api/users/me` |
+| Protect dashboard routes | `middleware/authMiddleware.js` runs before `GET /api/auth/me` and `GET /api/users/me` |
 | Logout | `POST /api/auth/logout` + the client deletes the token from localStorage |
-| User information on dashboard | `GET /api/users/me` returns the user, `Dashboard.jsx` displays it |
+| User information on dashboard | `GET /api/auth/me` returns the user, the `Dashboard` screen in `App.jsx` displays it |
 | Bonus: token expiration | `expiresIn` on the token; an expired token gets `401 Token expired` |
 | Bonus: authorization | the dashboard only returns the user whose id is inside the token |
 
@@ -81,7 +89,11 @@ MONGODB_URI=mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/authdb?re
 JWT_SECRET=any_long_random_string_you_make_up
 JWT_EXPIRES_IN=1h
 PORT=5000
+CLIENT_URL=http://localhost:5173
 ```
+
+`CLIENT_URL` is the only browser origin allowed to call the API. Add your deployed
+frontend URL there too, separated by a comma, when you host it.
 
 Then start it:
 
@@ -115,10 +127,11 @@ Open <http://localhost:5173>. The client reads the backend address from `client/
 
 | Method | Endpoint | Body / Header | Result |
 |---|---|---|---|
-| POST | `/api/auth/register` | `{ name, email, password }` | `201` with the new user |
+| POST | `/api/auth/register` | `{ name, email, password }` | `201` with the new user, `409` if the email is taken |
 | POST | `/api/auth/login` | `{ email, password }` | `200` with `{ token, user }` |
 | POST | `/api/auth/logout` | `Authorization: Bearer <token>` | `200` message |
-| GET | `/api/users/me` | `Authorization: Bearer <token>` | `200` with the user, or `401` |
+| GET | `/api/auth/me` | `Authorization: Bearer <token>` | `200` with `{ user: { id, email, createdAt } }`, or `401` (the dashboard calls this) |
+| GET | `/api/users/me` | `Authorization: Bearer <token>` | `200` with the full user document, or `401` |
 
 Try it with curl:
 
@@ -134,10 +147,10 @@ curl -X POST http://localhost:5000/api/auth/login \
   -d '{"email":"test@example.com","password":"MySecret123"}'
 
 # dashboard with the token
-curl http://localhost:5000/api/users/me -H "Authorization: Bearer <paste token here>"
+curl http://localhost:5000/api/auth/me -H "Authorization: Bearer <paste token here>"
 
 # dashboard without a token -> 401 No token provided
-curl http://localhost:5000/api/users/me
+curl http://localhost:5000/api/auth/me
 ```
 
 ## Notes

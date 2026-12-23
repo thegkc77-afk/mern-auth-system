@@ -4,7 +4,7 @@ const authMiddleware = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
-// GET /api/users/me  ->  the dashboard data for the logged in user.
+// GET /api/users/me -> the dashboard data for the logged in user.
 // authMiddleware runs first, so only a valid, unexpired token gets here.
 router.get('/me', authMiddleware, async (req, res) => {
   try {
@@ -14,7 +14,8 @@ router.get('/me', authMiddleware, async (req, res) => {
     }
     res.json({ user });
   } catch (err) {
-    res.status(500).json({ message: 'Server error', error: err.message });
+    console.error(err);
+    res.status(500).json({ message: 'Something went wrong' });
   }
 });
 

@@ -14,10 +14,12 @@ const userSchema = new mongoose.Schema(
       unique: true, // no two users with the same email
       lowercase: true,
       trim: true,
+      match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, // basic email shape check
     },
     password: {
       type: String,
-      required: true, // this always stores the bcrypt hash, never the plain password
+      required: true,
+      select: false, // the hash is never sent back unless a query asks for it
     },
   },
   { timestamps: true } // adds createdAt and updatedAt

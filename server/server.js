@@ -10,9 +10,30 @@ const userRoutes = require('./routes/userRoutes');
 
 const app = express();
 
-app.disable('etag');      // API responses should not be cached by the browser
-app.use(cors());          // allow the React app (different port) to call this API
-app.use(express.json());  // parse JSON request bodies
+app.disable('etag'); // API responses should not be cached by the browser
+app.use(express.json()); // parse JSON request bodies
+
+// CORS: only the origins we name can call this API from a browser.
+// CLIENT_URL can hold a comma separated list (localhost + the deployed site).
+const clientOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true; // curl, Postman, same-origin requests
+  // any port on localhost is fine while developing
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return true;
+  return clientOrigins.includes(origin);
+}
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      callback(null, isAllowedOrigin(origin));
+    },
+  })
+);
 
 // Routes
 app.use('/api/auth', authRoutes);
@@ -20,6 +41,11 @@ app.use('/api/users', userRoutes);
 
 app.get('/', (req, res) => {
   res.send('Auth API is running');
+});
+
+// Unknown /api route -> JSON, not an HTML error page.
+app.use('/api', (req, res) => {
+  res.status(404).json({ message: 'API endpoint not found' });
 });
 
 const PORT = process.env.PORT || 5000;
