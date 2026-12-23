@@ -23,24 +23,6 @@ async function readJsonResponse(response) {
   return response.json();
 }
 
-const DEMO_ACTIVITY = [
-  {
-    title: 'Credential check',
-    detail: 'Bcrypt salted hash verification',
-    badge: 'Passed',
-  },
-  {
-    title: 'Session token',
-    detail: 'Signed JWT · 1h expiration window',
-    badge: 'Active',
-  },
-  {
-    title: 'Workspace route',
-    detail: 'GET /api/auth/me · Bearer guard',
-    badge: 'Verified',
-  },
-];
-
 const AUTH_CAPABILITIES = [
   {
     step: '01',
@@ -92,13 +74,6 @@ function Home({ token, onLogout }) {
 
       <section className="home-hero">
         <div className="hero-copy">
-          <p className="eyebrow">USER AUTHENTICATION PORTAL</p>
-          <h1>Secure account access, built for everyday sign-in.</h1>
-          <p className="hero-description">
-            Register with your email, sign in to receive a verified session token, and view your
-            protected account workspace with automatic session validation.
-          </p>
-
           <div className="hero-actions">
             {isSignedIn ? (
               <>
@@ -120,66 +95,7 @@ function Home({ token, onLogout }) {
               </>
             )}
           </div>
-
-          <ul className="hero-highlights">
-            <li>8–72 byte password policy</li>
-            <li>1-hour JWT sessions</li>
-            <li>Protected account route</li>
-          </ul>
         </div>
-
-        <aside className="demo-panel" aria-label="Sample workspace preview">
-          <div className="demo-panel-header">
-            <div>
-              <p className="profile-label">SAMPLE WORKSPACE PREVIEW</p>
-              <p className="demo-panel-title">Account session overview</p>
-            </div>
-            <span className={`status-pill ${isSignedIn ? 'live' : ''}`}>
-              {isSignedIn ? 'Signed in' : 'Demo preview'}
-            </span>
-          </div>
-
-          <div className="demo-user-row">
-            <div className="avatar demo-avatar" aria-hidden="true">M</div>
-            <div>
-              <p className="demo-user-email">maya.lin@company.dev</p>
-              <p className="demo-user-meta">ID: 6760a4f9c812e40019b3d210 · Member since Dec 2026</p>
-            </div>
-          </div>
-
-          <div className="demo-metrics">
-            <div>
-              <p className="profile-label">AUTH METHOD</p>
-              <p className="profile-value">Email + Password</p>
-            </div>
-            <div>
-              <p className="profile-label">SESSION TTL</p>
-              <p className="profile-value">60 minutes</p>
-            </div>
-            <div>
-              <p className="profile-label">ACCESS LEVEL</p>
-              <p className="profile-value">Verified User</p>
-            </div>
-          </div>
-
-          <div className="demo-activity-list">
-            {DEMO_ACTIVITY.map((item) => (
-              <div className="demo-activity-item" key={item.title}>
-                <div>
-                  <p className="demo-activity-title">{item.title}</p>
-                  <p className="demo-activity-detail">{item.detail}</p>
-                </div>
-                <span className="activity-badge">{item.badge}</span>
-              </div>
-            ))}
-          </div>
-
-          <p className="demo-footnote">
-            {isSignedIn
-              ? 'You already have an active token stored in this browser.'
-              : 'Sample account data shown above. Create an account to test a live session.'}
-          </p>
-        </aside>
       </section>
 
       <section className="features-section" aria-label="Authentication workflow">

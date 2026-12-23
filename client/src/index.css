@@ -643,3 +643,313 @@ h1 {
     padding: 22px;
   }
 }
+/* ============================================================
+   Dark theme with the accent from Gautam's portfolio
+   (portfolio tokens: --bg #0a0a0b, --panel #111113, --panel-2 #151518,
+   --ink #f2f1ee, --muted #8b8b90, --dim #82828a, --accent #ff4a17,
+   display font Inter Tight, mono font JetBrains Mono).
+   Layout, spacing, sizes and wording are unchanged - colours only.
+   ============================================================ */
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/fonts/inter-tight-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-var.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0a0a0b;
+  --panel: #111113;
+  --panel-2: #151518;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --ink: #f2f1ee;
+  --muted: #8b8b90;
+  --dim: #82828a;
+  --accent: #facc15;
+  --accent-hover: #fde047;
+  --on-accent: #0a0a0b;
+  --display: "Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  font-family: var(--display);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 14% 10%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 32rem),
+    radial-gradient(circle at 88% 86%, rgba(255, 255, 255, 0.05), transparent 34rem),
+    var(--bg);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+}
+
+.eyebrow {
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.auth-description,
+.dashboard-description,
+.hero-description,
+.switch-auth,
+.demo-footnote,
+.home-footer p,
+.loading {
+  color: var(--muted);
+}
+
+.auth-card,
+.demo-panel,
+.profile-card,
+.feature-card {
+  border-color: var(--line);
+  background: rgba(17, 17, 19, 0.94);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+.brand-mark,
+.brand-mark:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.auth-card label {
+  color: #dcdbd7;
+}
+
+.auth-card input {
+  border-color: var(--line-strong);
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+.auth-card input::placeholder {
+  color: #57575a;
+}
+
+.auth-card input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.primary-button,
+.primary-button:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.secondary-button {
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+}
+
+.secondary-button:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+}
+
+.error-message {
+  border-color: rgba(255, 90, 60, 0.34);
+  background: rgba(255, 74, 23, 0.12);
+  color: #ff9070;
+}
+
+.success-message {
+  border-color: rgba(91, 229, 138, 0.28);
+  background: rgba(91, 229, 138, 0.1);
+  color: #5be58a;
+}
+
+.dashboard-header,
+.home-header {
+  border-bottom-color: var(--line);
+}
+
+.dashboard-brand {
+  color: var(--ink);
+}
+
+.nav-link {
+  color: var(--muted);
+}
+
+.nav-link:hover {
+  color: var(--ink);
+}
+
+.profile-card {
+  background: rgba(17, 17, 19, 0.94);
+}
+
+.avatar {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+.profile-label {
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.profile-value {
+  color: var(--ink);
+}
+
+.profile-value.account-id,
+.account-id {
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+.profile-divider {
+  background: var(--line);
+}
+
+.demo-panel-title,
+.demo-user-email,
+.demo-activity-title,
+.feature-card h3,
+.section-heading h2 {
+  color: var(--ink);
+}
+
+.demo-user-meta,
+.demo-activity-detail,
+.feature-card p,
+.hero-highlights li {
+  color: var(--muted);
+}
+
+.demo-metrics {
+  background: var(--panel-2);
+}
+
+.demo-activity-item {
+  border-color: var(--line);
+  background: var(--panel-2);
+}
+
+.status-pill {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+
+.status-pill.live {
+  background: rgba(91, 229, 138, 0.12);
+  color: #5be58a;
+}
+
+.activity-badge {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.feature-step {
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+.hero-highlights li::before {
+  background: var(--accent);
+}
+
+.home-footer {
+  border-top-color: var(--line);
+}
+
+.home-footer a {
+  color: var(--muted);
+}
+
+.home-footer a:hover {
+  color: var(--accent);
+}
+
+/* Small screens: the profile card stacked the avatar beside the fields,
+   which squeezed the account id and the date onto three lines. One column. */
+@media (max-width: 619px) {
+  .profile-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 22px;
+  }
+
+  .profile-card .avatar {
+    margin-bottom: 2px;
+  }
+
+  .profile-divider {
+    display: none;
+  }
+
+  .profile-value.account-id {
+    overflow-wrap: anywhere;
+    font-size: 13px;
+  }
+}
+
+/* Home screen: the marketing hero is gone, so the page opens on the two entry buttons. */
+.home-hero {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 116px 0 96px;
+  text-align: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-actions {
+  justify-content: center;
+}
+
+@media (max-width: 520px) {
+  .home-hero {
+    padding: 64px 0 56px;
+  }
+}
