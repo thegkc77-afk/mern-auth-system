@@ -953,3 +953,49 @@ h3 {
     padding: 64px 0 56px;
   }
 }
+
+/* Password fields: the input keeps its own styling, with a show/hide button inside on the right. */
+.password-field {
+  position: relative;
+  margin-bottom: 19px;
+}
+
+.password-field input {
+  margin-bottom: 0;
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dim, #82828a);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.password-toggle:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink, #f2f1ee);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--accent, #facc15);
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
