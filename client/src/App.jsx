@@ -274,6 +274,7 @@ function AuthForm({ isRegister, onLogin }) {
 
           <label htmlFor="password">Password</label>
           <PasswordInput
+            key={isRegister ? 'register-password' : 'login-password'}
             id="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
@@ -286,6 +287,7 @@ function AuthForm({ isRegister, onLogin }) {
             <>
               <label htmlFor="confirm-password">Confirm password</label>
               <PasswordInput
+                key="confirm-password"
                 id="confirm-password"
                 value={confirmPassword}
                 onChange={(event) => setConfirmPassword(event.target.value)}
